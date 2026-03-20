@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Receipt #{{ dispense.transaction_id }}{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4 text-primary mb-4">RECEIPT</h1>
+                    <h3>#{{ dispense.transaction_id }}</h3>
+                    <p class="lead">{{ dispense.date.strftime('%Y-%m-%d %H:%M') }}</p>
+                    
+                    <hr class="my-5">
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>Customer:</h5>
+                            <p class="fs-5">{{ dispense.customer_name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Pharmacist:</h5>
+                            <p class="fs-5">{{ dispense.pharmacist.username }}</p>
+                        </div>
+                    </div>
+                    
+                    <table class="table table-borderless">
+                        <tr>
+                            <td class="text-end fw-bold" style="width: 70%;">Drug: {{ dispense.drug.name }}</td>
+                            <td class="text-start fw-bold">Qty: {{ dispense.quantity }}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-end">Price per unit: ${{ "%.2f"|format(dispense.drug.price) }}</td>
+                            <td class="text-start">Total: ${{ "%.2f"|format(dispense.total_price) }}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-end text-muted">Platform Fee (5%):</td>
+                            <td class="text-start text-muted">${{ "%.2f"|format(dispense.fee) }}</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="mt-4 p-3 bg-light border rounded">
+                        <h5 class="text-success">Grand Total: ${{ "%.2f"|format(dispense.total_price + dispense.fee) }}</h5>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-lg mt-4" onclick="window.print()">Print Receipt</button>
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary btn-lg mt-4 ms-2">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    .btn { display: none; }
+    .navbar { display: none; }
+    body > .container > .row > .col-md-8 > div.card-body > button,
+    body > .container > .row > .col-md-8 > div.card-body > a { display: none; }
+}
+</style>
+{% endblock %}
+

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Manage Pharmacists & Staff</h2>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Subscription</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td><span class="badge bg-{{ 'success' if user.role == 'pharmacist' else 'secondary' }}">{{ user.role }}</span></td>
+                <td>
+                    {% set sub = user.subscriptions[0] if user.subscriptions else none %}
+                    <span class="badge bg-{{ 'premium' if sub and sub.plan == 'premium' else 'basic' }}">{{ sub.plan if sub else 'basic' }}</span>
+                </td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin.manage_subscription', user_id=user.id) }}" class="d-inline">
+                        <select name="plan" class="form-select form-select-sm d-inline w-auto">
+                            <option value="basic" {{ 'selected' if not sub or sub.plan == 'basic' }}>Basic</option>
+                            <option value="premium" {{ 'selected' if sub and sub.plan == 'premium' }}>Premium ($29.99/mo)</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-outline-primary ms-1">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

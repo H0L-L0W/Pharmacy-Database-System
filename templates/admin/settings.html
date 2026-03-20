@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pharmacy Settings</h2>
+
+<form method="POST">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label">Pharmacy Name</label>
+                <input type="text" name="name" class="form-control" value="{{ setting.name if setting else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">CEO Name</label>
+                <input type="text" name="ceo_name" class="form-control" value="{{ setting.ceo_name if setting else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Contact Info</label>
+                <input type="text" name="contact" class="form-control" value="{{ setting.contact if setting else '' }}" placeholder="Phone/Email">
+            </div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Settings</button>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</form>
+{% endblock %}
+

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Mega Admin Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5>Total Sales</h5>
+                <h2>${{ "%.2f"|format(total_revenue) }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5>Platform Revenue</h5>
+                <h2>${{ "%.2f"|format(total_fees) }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5>Pharmacists</h5>
+                <h2>{{ pharmacist_count }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5>Premium Subs</h5>
+                <h2>{{ active_subscriptions }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <a href="{{ url_for('admin.users') }}" class="btn btn-lg btn-outline-primary w-100 mb-3">Manage Users</a>
+    </div>
+    <div class="col-md-6">
+        <a href="{{ url_for('admin.settings') }}" class="btn btn-lg btn-outline-success w-100 mb-3">Pharmacy Settings</a>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <a href="{{ url_for('sales.daily') }}" class="btn btn-info me-2">Daily Sales</a>
+        <a href="{{ url_for('inventory.list_drugs') }}" class="btn btn-secondary">Inventory</a>
+    </div>
+</div>
+{% endblock %}
+

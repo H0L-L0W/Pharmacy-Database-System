@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Drug Inventory</h2>
+    <a href="{{ url_for('inventory.add_drug') }}" class="btn btn-success">Add New Drug</a>
+</div>
+
+<form method="GET" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Search drugs..." value="{{ query }}">
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
+    </div>
+</form>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Stock</th>
+            <th>Price</th>
+            <th>Expiry</th>
+            <th>Added</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for drug in drugs %}
+        <tr class="{% if drug.stock < 10 %}table-warning{% endif %} {% if drug.expiry_date < datetime.now().date() %}table-danger{% endif %}">
+            <td>{{ drug.name }}</td>
+            <td>{{ drug.category }}</td>
+            <td><span class="badge {{ 'bg-warning' if drug.stock < 10 else 'bg-success' }}">{{ drug.stock }}</span></td>
+            <td>${{ "%.2f"|format(drug.price) }}</td>
+            <td>{{ drug.expiry_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ drug.created_at.strftime('%Y-%m-%d') }}</td>
+            <td>
+                <a href="{{ url_for('inventory.edit_drug', drug_id=drug.id) }}" class="btn btn-sm btn-primary">Edit</a>
+                <a href="{{ url_for('inventory.delete_drug', drug_id=drug.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

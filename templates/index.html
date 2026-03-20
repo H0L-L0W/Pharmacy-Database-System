@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Home - PharmacyPro{% endblock %}
+{% block content %}
+<div class="jumbotron text-center">
+    <h1 class="display-4">Welcome to PharmacyPro</h1>
+    <p class="lead">Production-ready Pharmacy Management System</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}">Get Started</a>
+</div>
+<div class="row mt-5">
+    <div class="col-md-4">
+        <h3>Inventory Management</h3>
+        <p>Add, edit, track expiry and stock.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Dispensing & Sales</h3>
+        <p>Quick dispense, auto stock update, receipts.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Admin Dashboard</h3>
+        <p>Full control for mega admin/CEO.</p>
+    </div>
+</div>
+{% endblock %}
+
